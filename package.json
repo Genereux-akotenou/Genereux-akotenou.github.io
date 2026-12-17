@@ -22,7 +22,7 @@
 	"scripts": {
 		"dev": "npx tinacms dev -c \"astro dev\"",
 		"start": "astro dev",
-		"build": "tinacms build && node scripts/set-admin-title.mjs && astro build",
+		"build": "if [ -n \"$TINA_CLIENT_ID\" ] && [ -n \"$TINA_TOKEN\" ]; then tinacms build && node scripts/set-admin-title.mjs; else echo 'Tina credentials are not configured; skipping Tina admin build.'; fi && astro build",
 		"sync": "astro sync",
 		"preview": "astro preview",
 		"postbuild": "pagefind --site dist",
