@@ -194,6 +194,25 @@ const CVInfo = {
   ],
   publications: [
     {
+      title: "<b>MetaLM: A Specialized Large Language Model and Agentic System for Generating and Executing Metagenomic Pipelines</b> <i>G. Akotenou, Y. Lamrabi, A. El Allali.</i> <b>bioRxiv preprint, doi:10.64898/2026.12.15.774124, 2026.</b> A specialized LLM and agentic system for metagenomic pipeline generation and execution.",
+      venue: "bioRxiv Preprint",
+      link: "https://www.biorxiv.org/content/10.64898/2026.12.15.774124v1",
+      type: "Preprint",
+      steps: [
+        ["Submitted 2026/12/15", "None"]
+      ],
+    },
+    {
+      title: "<b>Contributions of biodiversity genomics and bioinformatics to Africa’s One Health plans</b> <i>J. O. Kuja, C. R. Waruhiu, I. Hayah, H. D. Degu, S. Ghoor, G. Akotenou, and 140+ co-authors.</i> <b>Nature Sustainability, 2026, 1–15.</b> Biodiversity is critical to ecosystem services and One Health initiatives. This review examines how biodiversity genomics and bioinformatics initiatives across Africa can strengthen integrated plans linking human, animal, plant, and environmental health.",
+      venue: "NATURE SUSTAINABILITY",
+      link: "https://www.nature.com/articles/s41893-026-01995-5",
+      pdf: "https://www.nature.com/articles/s41893-026-01995-5.pdf",
+      type: "Article",
+      steps: [
+        ["Published 2026/12/10", "None"]
+      ],
+    },
+    {
       title: "<b>MegaPlantTF: A Machine Learning Framework for Comprehensive Identification and Classification of Plant Transcription Factors</b> <i>G. Akotenou, A. H. Hassan, M. M. Mokhtar, A. El Allali.</i> <b>Bioinformatics, btaf678, https://doi.org/10.1093/bioinformatics/btaf678</b> MegaPlantTF introduces a robust two-stage machine learning framework that accurately detects and classifies plant transcription factors at the family level using k-mer protein encoding and ensemble learning, enabling reliable genome-wide TF analysis even for underrepresented families.",
       venue: "OXFORD ACADEMIC",
       link: "https://doi.org/10.1093/bioinformatics/btaf678",
@@ -206,7 +225,7 @@ const CVInfo = {
     },
     {
       title: "<b>Genomic language models (gLMs) decode bacterial genomes for improved gene prediction and translation initiation site identification</b> <i>G. Akotenou, A. El Allali.</i> <b>Briefings in Bioinformatics, Volume 26, Issue 4, July 2025, bbaf311, https://doi.org/10.1093/bib/bbaf311</b> This work introduces a transformer-based framework using DNABERT to decode bacterial genomes, significantly improving gene prediction accuracy and translation initiation site identification compared to traditional methods.",
-      venue: "OXFORD ACADEMIC 📌 ",
+      venue: "OXFORD ACADEMIC",
       link: "https://academic.oup.com/bib/article/26/4/bbaf311/8182749",
       type: "Article",
       github: "https://github.com/Bioinformatics-UM6P/GeneLM",
@@ -237,12 +256,15 @@ const CVInfo = {
       steps: [],
     },
     {
-      title: "<b>UML Designer: An Automatic UML Diagram Design Tool</b> <i>V. R. Houndji, G. Akotenou.</i> <b>In: Conte, D., Fred, A., Gusikhin, O., Sansone, C. (eds) Deep Learning Theory and Applications. DeLTA 2023. Communications in Computer and Information Science, vol 1875. Springer.</b> UMLDesigner is an application of NLP in sofware modeling context. It simplifies functional analyses for development projects by automating the creation of UML class diagrams from textual descriptions of the system to be designed.",
+      title: "<b>UMLDesigner: An Automatic UML Diagram Design Tool</b> <i>V. R. Houndji, G. Akotenou.</i> <b>International Conference on Deep Learning Theory and Applications (DeLTA), 2023, pages 340–350, Springer Nature Switzerland.</b> This paper presents an approach to automatically analyze software specifications and generate the corresponding UML class diagram. Using NLP tools including Stanza and NLTK with a rule-based extraction method, UMLDesigner provides a text-to-diagram editor for creating UML diagrams from textual management rules.",
       venue: "DeLTA 2023",
       link: "https://link.springer.com/chapter/10.1007/978-3-031-39059-3_23",
       type: "Conference",
       github: "https://github.com/Genereux-akotenou/uda-api",
-      steps: [],
+      steps: [
+        ["Published 2023/7/13", "None"],
+        ["Cited 6 times", "None"]
+      ],
     },
   ],
   projects: [
@@ -809,7 +831,12 @@ const CVInfo = {
       <div class="col-xs-12 col-sm-9 col-md-9 col-print-12 content">
         <p style="text-align:justify;">
           <a href={pub.link} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[{pub.type}]</a>
-          <a href={pub.github} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[Github]</a>&nbsp;
+          {pub.pdf && (
+            <a href={pub.pdf} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[PDF]</a>
+          )}
+          {pub.github && (
+            <a href={pub.github} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[Github]</a>
+          )}&nbsp;
           <span set:html={pub.title} />
         </p>
       </div>

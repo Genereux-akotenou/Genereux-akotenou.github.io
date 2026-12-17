@@ -1,0 +1,618 @@
+---
+import BaseLayout from '@/layouts/BaseLayout'
+
+const publications = [
+  {
+    year: '2026',
+    kind: 'Review · Nature Sustainability',
+    title: 'Contributions of biodiversity genomics and bioinformatics to Africa’s One Health plans',
+    authors: 'J. O. Kuja, C. R. Waruhiu, I. Hayah, H. D. Degu, S. Ghoor, G. Akotenou et al.',
+    href: 'https://www.nature.com/articles/s41893-026-01995-5',
+    label: 'Read article',
+  },
+  {
+    year: '2026',
+    kind: 'Preprint · bioRxiv',
+    title: 'MetaLM: A Specialized Large Language Model and Agentic System for Generating and Executing Metagenomic Pipelines',
+    authors: 'G. Akotenou, Y. Lamrabi, A. El Allali',
+    href: 'https://www.biorxiv.org/content/10.64898/2026.12.15.774124v1',
+    label: 'Read preprint',
+  },
+  {
+    year: '2025',
+    kind: 'Research article · Briefings in Bioinformatics',
+    title: 'Genomic language models decode bacterial genomes for improved gene prediction and translation initiation site identification',
+    authors: 'G. Akotenou, A. El Allali',
+    href: 'https://academic.oup.com/bib/article/26/4/bbaf311/8182749',
+    label: 'Read article',
+  },
+  {
+    year: '2025',
+    kind: 'Research article · Bioinformatics',
+    title: 'MegaPlantTF: A Machine Learning Framework for Comprehensive Identification and Classification of Plant Transcription Factors',
+    authors: 'G. Akotenou, A. H. Hassan, M. M. Mokhtar, A. El Allali',
+    href: 'https://doi.org/10.1093/bioinformatics/btaf678',
+    label: 'Read article',
+  },
+  {
+    year: '2023',
+    kind: 'Conference paper · DeLTA',
+    title: 'UMLDesigner: An Automatic UML Diagram Design Tool',
+    authors: 'V. R. Houndji, G. Akotenou',
+    href: 'https://link.springer.com/chapter/10.1007/978-3-031-39059-3_23',
+    label: 'Read paper',
+  },
+]
+
+const focusAreas = [
+  {
+    number: '01',
+    title: 'Genomic language models',
+    description: 'Applying sequence models to gene prediction and biological sequence understanding.',
+  },
+  {
+    number: '02',
+    title: 'AI for bioinformatics',
+    description: 'Building practical machine-learning methods for genomics and computational biology.',
+  },
+  {
+    number: '03',
+    title: 'Research automation',
+    description: 'Designing agentic systems that help generate and execute reproducible analysis workflows.',
+  },
+]
+---
+
+<BaseLayout
+  title='Généreux Akotenou · Research'
+  description='Research in computational biology, genomic language models, and AI systems.'
+>
+  <main class='research-home'>
+    <section class='hero'>
+      <div class='hero-copy'>
+        <p class='eyebrow'><span></span> Computational biology · Machine learning</p>
+        <h1>Building useful AI for <em>biological discovery.</em></h1>
+        <p class='intro'>
+          I’m Généreux Akotenou, a data scientist working at the intersection of machine learning,
+          genomics, and bioinformatics. My research explores how language models and intelligent
+          systems can make biological data easier to analyze and use.
+        </p>
+        <div class='hero-actions'>
+          <a class='button button-primary' href='#publications'>Explore selected work <span aria-hidden='true'>↘</span></a>
+          <a class='text-link' href='mailto:mahouzonssou.akotenou@um6p.ma'>Get in touch <span aria-hidden='true'>↗</span></a>
+        </div>
+        <div class='hero-meta'>
+          <span>Based in Morocco</span>
+          <span>Research · Open source</span>
+        </div>
+      </div>
+      <aside class='hero-note' aria-label='Research profile'>
+        <div class='note-topline'><span>RESEARCH PROFILE</span><span>2023 — 2026</span></div>
+        <div class='note-mark' aria-hidden='true'>
+          <span class='orbit orbit-one'></span>
+          <span class='orbit orbit-two'></span>
+          <span class='orbit orbit-three'></span>
+          <span class='orbit-core'>A<span>I</span></span>
+          <i class='orbit-dot dot-one'></i>
+          <i class='orbit-dot dot-two'></i>
+          <i class='orbit-dot dot-three'></i>
+        </div>
+        <p class='note-caption'>From biological sequences<br />to actionable insight.</p>
+        <div class='note-footer'><span>ML</span><span>GENOMICS</span><span>AI SYSTEMS</span></div>
+      </aside>
+    </section>
+
+    <section class='focus-section' aria-labelledby='focus-heading'>
+      <div class='section-heading'>
+        <p class='eyebrow'>What I work on</p>
+        <h2 id='focus-heading'>Research directions</h2>
+      </div>
+      <div class='focus-grid'>
+        {focusAreas.map(area => (
+          <article class='focus-card'>
+            <span class='focus-number'>{area.number}</span>
+            <h3>{area.title}</h3>
+            <p>{area.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class='work-section' id='publications' aria-labelledby='work-heading'>
+      <div class='work-heading'>
+        <div>
+          <p class='eyebrow'>Selected publications</p>
+          <h2 id='work-heading'>Recent work</h2>
+        </div>
+        <a class='text-link' href='https://scholar.google.com/citations?user=v_EFHv8AAAAJ&hl=en' target='_blank' rel='noreferrer'>
+          Google Scholar <span aria-hidden='true'>↗</span>
+        </a>
+      </div>
+      <div class='publication-list'>
+        {publications.map(publication => (
+          <article class='publication'>
+            <span class='publication-year'>{publication.year}</span>
+            <div class='publication-copy'>
+              <p class='publication-kind'>{publication.kind}</p>
+              <h3><a href={publication.href} target='_blank' rel='noreferrer'>{publication.title}</a></h3>
+              <p class='publication-authors'>{publication.authors}</p>
+            </div>
+            <a class='publication-link' href={publication.href} target='_blank' rel='noreferrer' aria-label={`${publication.label}: ${publication.title}`}>
+              <span>{publication.label}</span><span aria-hidden='true'>↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class='background-section' aria-labelledby='background-heading'>
+      <div>
+        <p class='eyebrow'>Background</p>
+        <h2 id='background-heading'>Grounded in engineering.<br /><em>Focused on research.</em></h2>
+      </div>
+      <div class='background-copy'>
+        <p>
+          I hold a Master’s in Quantitative Modeling, specializing in Data Engineering, from
+          Mohamed VI Polytechnic University, and a Bachelor’s degree in Software Engineering.
+          That combination shapes how I approach research: rigorous modeling, useful tools, and
+          results that can be put into practice.
+        </p>
+        <a class='text-link' href='https://github.com/Genereux-akotenou' target='_blank' rel='noreferrer'>
+          Explore open-source work <span aria-hidden='true'>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class='contact-section'>
+      <div>
+        <p class='eyebrow'>Collaborations & opportunities</p>
+        <h2>Have a research question<br />or project in mind?</h2>
+      </div>
+      <div class='contact-links'>
+        <a href='mailto:mahouzonssou.akotenou@um6p.ma'>mahouzonssou.akotenou@um6p.ma <span aria-hidden='true'>↗</span></a>
+        <div>
+          <a href='https://www.linkedin.com/in/genereux-akotenou/' target='_blank' rel='noreferrer'>LinkedIn</a>
+          <a href='https://github.com/Genereux-akotenou' target='_blank' rel='noreferrer'>GitHub</a>
+          <a href='https://scholar.google.com/citations?user=v_EFHv8AAAAJ&hl=en' target='_blank' rel='noreferrer'>Scholar</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .research-home {
+    --ink: #172f32;
+    --muted: #627576;
+    --line: #dce5df;
+    --accent: #bd5a3c;
+    color: var(--ink);
+    font-family: var(--font-sans, sans-serif);
+    padding: 1.4rem 0 2rem;
+  }
+
+  .research-home h1,
+  .research-home h2,
+  .research-home h3,
+  .research-home p {
+    margin: 0;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.65fr);
+    align-items: center;
+    gap: clamp(2rem, 7vw, 7rem);
+    padding: clamp(3rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 8rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .hero .eyebrow span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    max-width: 13ch;
+    margin-top: 1.4rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.99;
+  }
+
+  .hero h1 em,
+  .background-section h2 em {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .intro {
+    max-width: 39rem;
+    margin-top: 1.7rem !important;
+    color: #4f6263;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.9rem 1.15rem;
+    border-radius: 0.2rem;
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .button-primary {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .button-primary:hover {
+    background: #29494b;
+    color: #fff;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .text-link:hover,
+  .contact-links a:hover {
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.77rem;
+  }
+
+  .hero-meta span + span::before {
+    content: '·';
+    margin-right: 1.4rem;
+  }
+
+  .hero-note {
+    position: relative;
+    overflow: hidden;
+    min-height: 26rem;
+    padding: 1.2rem;
+    background: #e8eee8;
+  }
+
+  .note-topline,
+  .note-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: #526565;
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .note-mark {
+    position: relative;
+    display: grid;
+    width: min(100%, 17rem);
+    aspect-ratio: 1;
+    margin: 2rem auto 1.2rem;
+    place-items: center;
+  }
+
+  .orbit {
+    position: absolute;
+    width: 95%;
+    height: 42%;
+    border: 1px solid rgba(23, 47, 50, 0.25);
+    border-radius: 50%;
+  }
+
+  .orbit-one { transform: rotate(0deg); }
+  .orbit-two { transform: rotate(60deg); }
+  .orbit-three { transform: rotate(-60deg); }
+
+  .orbit-core {
+    display: grid;
+    width: 5rem;
+    height: 5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #f5f3e8;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.8rem;
+  }
+
+  .orbit-core span { color: #e39b75; }
+
+  .orbit-dot {
+    position: absolute;
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 2px solid #e8eee8;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .dot-one { top: 21%; right: 24%; }
+  .dot-two { bottom: 17%; right: 29%; background: #426d73; }
+  .dot-three { bottom: 30%; left: 17%; background: #b28a48; }
+
+  .note-caption {
+    margin: 0 0 2.4rem 0.4rem !important;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  .note-footer {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(23, 47, 50, 0.2);
+  }
+
+  .focus-section,
+  .work-section {
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+  }
+
+  .section-heading h2,
+  .work-heading h2,
+  .background-section h2,
+  .contact-section h2 {
+    margin-top: 0.65rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .focus-card {
+    min-height: 13rem;
+    padding: 1.4rem;
+    border: 1px solid var(--line);
+  }
+
+  .focus-number {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .focus-card h3 {
+    margin-top: 2rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .focus-card p,
+  .background-copy p {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .work-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .work-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .publication {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1.4rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .publication-year {
+    padding-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .publication-kind {
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .publication h3 {
+    max-width: 47rem;
+    margin-top: 0.45rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+
+  .publication h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .publication h3 a:hover { color: var(--accent); }
+
+  .publication-authors {
+    margin-top: 0.5rem !important;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .publication-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: 0.2rem;
+    color: var(--ink);
+    font-size: 0.76rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .publication-link:hover { color: var(--accent); }
+
+  .background-section {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 3rem;
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .background-section h2 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+  }
+
+  .background-copy {
+    align-self: end;
+  }
+
+  .background-copy p {
+    margin: 0 0 1.3rem;
+  }
+
+  .contact-section {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(3rem, 7vw, 5.5rem) 0 2rem;
+  }
+
+  .contact-section h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+  }
+
+  .contact-links {
+    display: grid;
+    gap: 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  .contact-links > a {
+    font-weight: 650;
+  }
+
+  .contact-links div {
+    display: flex;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  .contact-links a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-top: 3rem;
+    }
+
+    .hero-note {
+      min-height: 24rem;
+    }
+
+    .focus-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .focus-card {
+      min-height: 0;
+    }
+
+    .focus-card h3 {
+      margin-top: 1.1rem;
+    }
+
+    .publication {
+      grid-template-columns: 2.7rem minmax(0, 1fr);
+      gap: 0.7rem;
+    }
+
+    .publication-link {
+      grid-column: 2;
+      margin-top: 0.25rem;
+    }
+
+    .background-section,
+    .contact-section {
+      grid-template-columns: 1fr;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .work-heading {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+</style>
