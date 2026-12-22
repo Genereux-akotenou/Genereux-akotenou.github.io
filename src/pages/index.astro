@@ -2,493 +2,297 @@
 import BaseLayout from '@/layouts/BaseLayout'
 import TitleBanner from '@/components/TitleBanner'
 
+// Previous version of this page: src/pages/backup/index.astro (served at /backup)
+
+const ME = '<u><b>G. Akotenou</b></u>'
+
 const CVInfo = {
   name: "Généreux Akotenou",
-  title: "Data Scientist",
+  title: "PhD student in Genomic Language Models",
   email: "mahouzonssou.akotenou@um6p.ma",
   web: "https://genereux-akotenou.github.io",
   github: "https://github.com/genereux-akotenou",
+  scholar: "https://scholar.google.com/citations?user=v_EFHv8AAAAJ&hl=en",
   linkedin: "https://www.linkedin.com/in/genereux-akotenou/",
-  about: `Hi, I’m Généreux Akotenou, a Data Scientist with a passion for turning complex data into actionable insights. I specialize in machine learning, data analysis, and predictive modeling. My goal is to leverage data-driven solutions to solve real-world problems and drive impactful decision-making.
-  `,
-  interests: [
-    ["Bioinformatics & AI for Health", "Computational analysis of biological data."],
-    ["Natural Language Processing", "Understanding and generating human language."],
-    ["Reinforcement Learning", "Training agents to make decisions through trial and error."],
-    ["Computer Vision", "Enabling machines to interpret and make decisions based on visual data."],
-    ["Ethical AI, Data Gouvernance", "Fairness and transparency in AI systems."],
-    //["AI in Finance", "Financial analysis and decision-making based on ML."]
+
+  about: [
+    `I am a PhD student at the <b>College of Computing, Mohammed VI Polytechnic University (UM6P)</b>, Morocco, advised by <b>Prof. Achraf El Allali</b> in the Bioinformatics Lab.`,
+    `I study how language models should be built for biological sequences. Most genomic language models borrow their design from natural language. My PhD asks where that assumption holds, where it fails, and which architectures fit DNA, RNA and protein better.`
   ],
+  interests: [
+    ["Genomic foundation models", "pre-training and adapting language models on DNA, RNA and protein."],
+    ["Sequence representation", "tokenization and learned segmentation of biological sequences."],
+    ["Evaluation", "fair, compute-aware benchmarking of genomic language models."],
+    ["LLM agents for biology", "systems that plan and execute bioinformatics pipelines."],
+  ],
+
+  // Most recent first. Add a line here for every new paper, talk, school or milestone.
+  news: [
+    ["Dec 2026", `Preprint of <b>MetaLM</b>, a specialized LLM and agentic system for metagenomic pipelines, is on <a href="https://www.biorxiv.org/content/10.64898/2026.12.15.774124v1" target="_blank">bioRxiv</a>.`],
+    ["Dec 2026", `Our consortium review on biodiversity genomics and One Health in Africa is out in <a href="https://www.nature.com/articles/s41893-026-01995-5" target="_blank"><i>Nature Sustainability</i></a>.`],
+    ["2026", `Taught agentic systems for metagenomic pipelines at the <b>AfricaBP Open Institute</b> North Africa regional workshop.`],
+    ["2026", `Presented a poster at the <b>MenaML Winter School</b>, Saudi Arabia.`],
+    ["Dec 2025", `<b>MegaPlantTF</b> accepted in <a href="https://doi.org/10.1093/bioinformatics/btaf678" target="_blank"><i>Bioinformatics</i></a>.`],
+    ["2025", `Started my PhD on genomic language models at UM6P.`],
+    ["Jul 2025", `<b>GeneLM</b> published in <a href="https://doi.org/10.1093/bib/bbaf311" target="_blank"><i>Briefings in Bioinformatics</i></a>.`],
+  ],
+
+  ongoing: {
+    title: "Language models for DNA, RNA and protein with biologically grounded inductive biases",
+    items: [
+      ["Evaluation", "A benchmark that compares genomic language models under the same protocol and reports compute cost next to accuracy, to locate where current models fail and what simple baselines already solve. Manuscript in preparation."],
+      ["Foundations", "A foundational study of how biological sequences differ from natural language, to understand what should drive the design of better architectures in this domain."],
+      ["Architecture", "A hierarchical encoder-decoder that learns where to segment DNA, compresses it for a global backbone, and restores nucleotide resolution. Prototypes of about 200M parameters trained on prokaryotic genomes."],
+    ]
+  },
+
   education: [
     {
-      degree: "Master in Quantitative Modeling option Data Engineering",
-      institution: "College of Computing, Mohamed VI Polytechnic University, Morocco",
-      duration: "2023",
-      image: "/assets/images/um6p_logo.jpeg"
+      degree: "PhD, Genomic Language Models",
+      institution: "College of Computing, Mohammed VI Polytechnic University (UM6P), Morocco",
+      detail: "Advisor: Prof. Achraf El Allali",
+      duration: "2025 - present",
     },
     {
-      degree: "Bachelor of Science in Software Engineering",
-      institution: "Institute of Training and Research in Computer Science, National University of Abomey-Calavi, Benin",
-      duration: "2022",
-      thesis: "Implementation of an automatic UML diagram design tool using natural language processing: a case study of the class diagram",
-      image: "/assets/images/uac.jpeg"
-    },
-    //{
-    //  degree: "Scientific Baccalaureate (Mathematics and Biology Option)",
-    //  institution: "Calavi, Benin",
-    //  duration: "2020",
-    //  image: "/assets/images/degree.png"
-    //},
-    {
-      degree: "Scientific Baccalaureate (Mathematics and Physical Sciences Option)",
-      institution: "Joséphine Bakhita College, Calavi Benin",
-      duration: "2019",
-      image: "/assets/images/degree.png"
-    }
-  ],
-  certificates: [
-    {
-      degree: "MENA Machine Learning Winter School 2026",
-      institution: "MenaML",
-      duration: "2026",
-      image: "/assets/images/certificate/menaml.jpg",
-      share_link: "",
-      // share_link: "https://genereux-akotenou.github.io/assets/images/mena26-genereux's-certificate.pdf",
-      skills: ["AI Agent", "smolagents", "LangChain", "LlamaIndex"]
+      degree: "Master's in Data Science and AI",
+      institution: "College of Computing, Mohammed VI Polytechnic University (UM6P), Morocco",
+      detail: "Top-ranked student in the Data Science option",
+      duration: "2023 - 2025",
     },
     {
-      degree: "AI Agents Fundamentals",
-      institution: "FaceHugging Face",
-      duration: "2025",
-      image: "/assets/images/certificate/hg.png",
-      share_link: "https://cdn-lfs-us-1.hf.co/repos/f2/34/f2344151f60f6027c436821dc61cf3f27a46435de57df8df50ad02b5acca7c07/bc0de1a4d59a3eb02dd6c2c985ddeb5bce978af962a72f7d071c60554007a27d?response-content-disposition=inline%3B+filename*%3DUTF-8%27%272025-03-10.png%3B+filename%3D%222025-03-10.png%22%3B&response-content-type=image%2Fpng&Expires=1743034584&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc0MzAzNDU4NH19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2RuLWxmcy11cy0xLmhmLmNvL3JlcG9zL2YyLzM0L2YyMzQ0MTUxZjYwZjYwMjdjNDM2ODIxZGM2MWNmM2YyN2E0NjQzNWRlNTdkZjhkZjUwYWQwMmI1YWNjYTdjMDcvYmMwZGUxYTRkNTlhM2ViMDJkZDZjMmM5ODVkZGViNWJjZTk3OGFmOTYyYTcyZjdkMDcxYzYwNTU0MDA3YTI3ZD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPSomcmVzcG9uc2UtY29udGVudC10eXBlPSoifV19&Signature=RId8CYYj69tYFMiHofnow6loyIJH8N6ccckbTu9m0YxB9JaIWlrAsIBUeZpPwGZqXcTUdDJmFQt1ReirR5Whq5-TcH9A4G5VDWHlug3VI8PfTnY05rJn8TLsbMYrgLOFWHF5zy9RVOD9zJhJ%7EIJdTjzDhtOefiIrX74mQINswtgfGMh0rPAQEE9xXRGtvD90C2CcdhmLEF-a%7EhS73MwhPDD-HtusOV2gbfQWoU2KK1LPz3Fa1gINGburDnRInJm4xLA%7E1tvUWCtdwUgs1cw0Lnxazw0hnlq8xznTW8xf5RHuXaOJSJXreQaLuXdvpUT8yk44AVVTIpGZfzrbjj34Pg__&Key-Pair-Id=K24J24Z295AEI9",
-      skills: ["AI Agent", "smolagents", "LangChain", "LlamaIndex"]
-    },
-    {
-      degree: "AWS Academy Graduate - AWS Academy Cloud Foundations",
-      institution: "Amazon Web Services Training and Certification",
-      duration: "2024",
-      image: "/assets/images/certificate/aws.png",
-      share_link: "https://www.credly.com/badges/e711c257-7ec8-49c1-9ac0-b680c75c8b3d/linked_in_profile",
-      skills: ["AWS Architecture", "AWS Cloud", "AWS Core Services", "AWS Pricing", "AWS Support"]
-    },
-    {
-      degree: "Advanced Learning Algorithms",
-      institution: "DeepLearning.AI",
-      duration: "Issued May 2024",
-      image: "/assets/images/certificate/deeplearningAI.png",
-      share_link: "https://coursera.org/share/12b070650b0eda6e81b4680166f4991c",
-      skills: [
-        "TensorFlow",
-        "Artificial Neural Network",
-        "XGBoost",
-        "Tree Ensembles",
-        "AI Model Development"
-      ]
-    },
-    {
-      degree: "Unsupervised Learning, Recommenders, Reinforcement Learning",
-      institution: "DeepLearning.AI",
-      duration: "Issued May 2024",
-      "credential_id": "ETKKZBF8F89Q",
-      image: "/assets/images/certificate/deeplearningAI.png",
-      share_link: "https://www.coursera.org/account/accomplishments/records/ETKKZBF8F89Q",
-      skills: [
-        "Anomaly Detection",
-        "Unsupervised Learning",
-        "Reinforcement Learning",
-        "Collaborative Filtering",
-        "Recommender Systems"
-      ]
-    },
-    {
-      degree: "Fundamentals of Accelerated Computing with CUDA Python",
-      institution: "NVIDIA",
-      duration: "Issued Apr 2024",
-      "credential_id": "ks-lkvzFSTevAvqCspufpw",
-      image: "/assets/images/certificate/nvidia.png",
-      share_link: "https://learn.nvidia.com/certificates?id=ks-lkvzFSTevAvqCspufpw",
-      skills: [
-        "CUDA",
-        "Parallel Computing",
-        "GPU Acceleration"
-      ]
-    },
-    {
-      degree: "Supervised Machine Learning: Regression and Classification",
-      institution: "DeepLearning.AI",
-      duration: "Issued Dec 2023",
-      "credential_id": "8X3MQ4LKR5FL",
-      image: "/assets/images/certificate/deeplearningAI.png",
-      share_link: "https://coursera.org/share/f5028a3a57b64f995e8f9abbdc79855b",
-      skills: [
-        "Linear Regression",
-        "Supervised Learning",
-        "Logistic Regression for Classification",
-        "Regularization to Avoid Overfitting",
-        "Gradient Descent"
-      ]
-    },
-    {
-      degree: "AWS Cloud Developer Nano Degree",
-      institution: "Udacity",
-      duration: "Issued Oct 2022",
-      "credential_id": "RKSRGNFQ",
-      image: "/assets/images/certificate/udacity.png",
-      share_link: "https://confirm.udacity.com/RKSRGNFQ",
-      skills: [
-        "Amazon Web Services",
-        "Kubernetes",
-        "Docker",
-        "Travis CI",
-        "Node.js"
-      ]
-    },
-    {
-      degree: "Scientific Computing with Python",
-      institution: "freeCodeCamp",
-      duration: "Issued Nov 2021",
-      "credential_id": "",
-      image: "/assets/images/certificate/freecodecamp.png",
-      share_link: "https://freecodecamp.org/certification/genereux-akotenou/scientific-computing-with-python-v7",
-      skills: [
-        "Python (Programming Language)"
-      ]
-    },
-    {
-      degree: "Data Analysis with Python",
-      institution: "freeCodeCamp",
-      duration: "Issued Dec 2021",
-      image: "/assets/images/certificate/freecodecamp.png",
-      share_link: "https://freecodecamp.org/certification/genereux-akotenou/data-analysis-with-python-v7",
-      skills: [
-        "Python (Programming Language)"
-      ]
+      degree: "BSc in Computer Science",
+      institution: "Institute of Training and Research in Computer Science (IFRI), University of Abomey-Calavi, Benin",
+      detail: "Thesis: automatic UML class diagram design from natural language specifications",
+      duration: "2019 - 2022",
     },
   ],
-  prizes: [
-    {
-      degree: "Top 5 / 25 Teams - Morcoccan National Data Science Competition 2025",
-      institution: "NDSC - Voice Privacy challenge",
-      duration: "2025",
-      image: "/assets/images/prizes/ndsc.png",
-      share_link: "",
-      skills: []
-    },
-    {
-      degree: "54 / 1045 Teams -  Microsoft Learn Location Mention Recognition Challenge (LLM)",
-      institution: "Zindi (Data context platform)",
-      duration: "2024",
-      image: "/assets/images/zindi.svg",
-      share_link: "",
-      skills: []
-    },
-    {
-      degree: "Second Prize - MAIC 2020 Artificial Intelligence Competition (Game AI)",
-      institution: "Seega Game AI Development",
-      duration: "2020",
-      image: "/assets/images/maic.jpg",
-      share_link: "",
-      skills: []
-    },
-  ],
+
+  // Grouped by type. `title`, `authors`, `venue` are rendered as a standard citation.
   publications: [
     {
-      title: "<b>MetaLM: A Specialized Large Language Model and Agentic System for Generating and Executing Metagenomic Pipelines</b> <i>G. Akotenou, Y. Lamrabi, A. El Allali.</i> <b>bioRxiv preprint, doi:10.64898/2026.12.15.774124, 2026.</b> A specialized LLM and agentic system for metagenomic pipeline generation and execution.",
-      venue: "bioRxiv Preprint",
-      link: "https://www.biorxiv.org/content/10.64898/2026.12.15.774124v1",
-      type: "Preprint",
-      steps: [
-        ["Submitted 2026/12/15", "None"]
-      ],
+      group: "Preprints",
+      items: [
+        {
+          label: "bioRxiv 2026",
+          media: ["/assets/images/thumbs/metalm", "/assets/images/metalm_demo_edited.mp4"],
+          authors: `${ME}, Y. Lamrabi, A. El Allali`,
+          title: "MetaLM: A Specialized Large Language Model and Agentic System for Generating and Executing Metagenomic Pipelines",
+          venue: "bioRxiv 2026.12.15.774124, 2026",
+          tldr: "An 8B model adapted to metagenomics with LoRA and knowledge distillation, evaluated on a 240-item benchmark, and an agent that plans, writes and executes pipelines to reproduce published studies.",
+          links: [["DOI", "https://doi.org/10.64898/2026.12.15.774124"], ["Code", "https://github.com/Bioinformatics-UM6P/MetaLM"]],
+        },
+      ]
     },
     {
-      title: "<b>Contributions of biodiversity genomics and bioinformatics to Africa’s One Health plans</b> <i>J. O. Kuja, C. R. Waruhiu, I. Hayah, H. D. Degu, S. Ghoor, G. Akotenou, and 140+ co-authors.</i> <b>Nature Sustainability, 2026, 1–15.</b> Biodiversity is critical to ecosystem services and One Health initiatives. This review examines how biodiversity genomics and bioinformatics initiatives across Africa can strengthen integrated plans linking human, animal, plant, and environmental health.",
-      venue: "NATURE SUSTAINABILITY",
-      link: "https://www.nature.com/articles/s41893-026-01995-5",
-      pdf: "https://www.nature.com/articles/s41893-026-01995-5.pdf",
-      type: "Article",
-      steps: [
-        ["Published 2026/12/10", "None"]
-      ],
+      group: "Journal articles",
+      items: [
+        {
+          label: "Bioinformatics 2026",
+          media: ["/assets/images/thumbs/megaplanttf", "/assets/images/mega-plant-tf-demo.mp4"],
+          authors: `${ME}, A. H. Hassan, M. M. Mokhtar, A. El Allali`,
+          title: "MegaPlantTF: a machine learning framework for comprehensive identification and classification of plant transcription factors",
+          venue: "Bioinformatics 42(1), btaf678, 2026",
+          tldr: "k-mer protein encoding, one classifier per family and a stacking ensemble over 58 transcription factor families and 320,370 sequences.",
+          links: [["DOI", "https://doi.org/10.1093/bioinformatics/btaf678"], ["Code", "https://github.com/Bioinformatics-UM6P/MegaPlantTF"]],
+        },
+        {
+          label: "Brief. Bioinform. 2025",
+          media: ["/assets/images/thumbs/genelm", "/assets/images/demo-gene-prediction-prokaryotes.mp4"],
+          authors: `${ME}, A. El Allali`,
+          title: "Genomic language models (gLMs) decode bacterial genomes for improved gene prediction and translation initiation site identification",
+          venue: "Briefings in Bioinformatics 26(4), bbaf311, 2025",
+          tldr: "A two-stage DNABERT pipeline (GeneLM). On 2,841 experimentally verified genes it recovers 89.7% of start sites, against 68.1% for GeneMark-HMM and 37.3% for Prodigal.",
+          links: [["DOI", "https://doi.org/10.1093/bib/bbaf311"], ["Code", "https://github.com/Bioinformatics-UM6P/GeneLM"]],
+        },
+        {
+          label: "Nature Sustainability 2026",
+          authors: `J. O. Kuja, C. R. Waruhiu, I. Hayah, H. D. Degu, S. Ghoor, ${ME}, et al. (140+ authors)`,
+          title: "Contributions of biodiversity genomics and bioinformatics to Africa's One Health plans",
+          venue: "Nature Sustainability, 2026",
+          tldr: "Consortium review on how biodiversity genomics and bioinformatics across Africa can support plans linking human, animal, plant and environmental health.",
+          links: [["DOI", "https://doi.org/10.1038/s41893-026-01995-5"], ["PDF", "https://www.nature.com/articles/s41893-026-01995-5.pdf"]],
+        },
+      ]
     },
     {
-      title: "<b>MegaPlantTF: A Machine Learning Framework for Comprehensive Identification and Classification of Plant Transcription Factors</b> <i>G. Akotenou, A. H. Hassan, M. M. Mokhtar, A. El Allali.</i> <b>Bioinformatics, btaf678, https://doi.org/10.1093/bioinformatics/btaf678</b> MegaPlantTF introduces a robust two-stage machine learning framework that accurately detects and classifies plant transcription factors at the family level using k-mer protein encoding and ensemble learning, enabling reliable genome-wide TF analysis even for underrepresented families.",
-      venue: "OXFORD ACADEMIC",
-      link: "https://doi.org/10.1093/bioinformatics/btaf678",
-      type: "Article",
-      github: "https://github.com/Bioinformatics-UM6P/MegaPlantTF",
-      steps: [
-        ["Bioinformatics", "None"],
-        ["Accepted 12/2025 ", "None"]
-      ],
-    },
-    {
-      title: "<b>Genomic language models (gLMs) decode bacterial genomes for improved gene prediction and translation initiation site identification</b> <i>G. Akotenou, A. El Allali.</i> <b>Briefings in Bioinformatics, Volume 26, Issue 4, July 2025, bbaf311, https://doi.org/10.1093/bib/bbaf311</b> This work introduces a transformer-based framework using DNABERT to decode bacterial genomes, significantly improving gene prediction accuracy and translation initiation site identification compared to traditional methods.",
-      venue: "OXFORD ACADEMIC",
-      link: "https://academic.oup.com/bib/article/26/4/bbaf311/8182749",
-      type: "Article",
-      github: "https://github.com/Bioinformatics-UM6P/GeneLM",
-      steps: [
-        ["(Briefings in Bioinformatics)", "None"],
-      //  ["Submitted in BiB 05/03", "None"],
-      //  ["Accepted 09/06 ", "None"]
-      ],
-    },
-    //{
-    //  title: "<b>Genomic Language Models (gLMs) Decode Bacterial Genomes for Improved Gene Prediction and Translation Initiation Site Identification</b> <i>G. Akotenou, A. El Allali.</i> <b>bioRxiv preprint, March 2025.</b> This work introduces a transformer-based framework using DNABERT to decode bacterial genomes, significantly improving gene prediction accuracy and translation initiation site identification compared to traditional methods.",
-    //  venue: "bioRxiv Preprint 📌 ",
-    //  link: "https://www.researchgate.net/publication/390107066_GENOMIC_LANGUAGE_MODELS_GLMS_DECODE_BACTERIAL_GENOMES_FOR_IMPROVED_GENE_PREDICTION_AND_TRANSLATION_INITIATION_SITE_IDENTIFICATION",
-    //  type: "Preprint",
-    //  github: "https://github.com/Bioinformatics-UM6P/GeneLM",
-    //  steps: [
-    //    ["(Briefings in Bioinformatics)", "None"],
-    //    ["Submitted in BiB 05/03", "None"],
-    //    ["Accepted 09/06 ", "CONFETI"]
-    //  ],
-    //},
-    {
-      title: "<b>GRAILSOLVER, à la dernière itération de l'obtention du graal de la programmation</b> <i>V. R. Houndji, G. Akotenou, A. M. Kousse, K. Bonou Selegbe.</i> <b>Accepted at Journées Francophones de Programmation par Contraintes (JFPC), 2023, Strasbourg, France.</b> GrailSolver is a Constraint Programming (CP) solver that automates the analysis, modeling, and solving processes using a combination of GPT NLP model and Google's OR-Tools CP solver.",
-      venue: "JFPC 2023",
-      link: "https://pfia23.icube.unistra.fr/conferences/jfpc/Actes_CH_PFIA2023__3_.pdf",
-      type: "Conference",
-      github: "https://github.com/orgs/grail-solver/repositories",
-      steps: [],
-    },
-    {
-      title: "<b>UMLDesigner: An Automatic UML Diagram Design Tool</b> <i>V. R. Houndji, G. Akotenou.</i> <b>International Conference on Deep Learning Theory and Applications (DeLTA), 2023, pages 340–350, Springer Nature Switzerland.</b> This paper presents an approach to automatically analyze software specifications and generate the corresponding UML class diagram. Using NLP tools including Stanza and NLTK with a rule-based extraction method, UMLDesigner provides a text-to-diagram editor for creating UML diagrams from textual management rules.",
-      venue: "DeLTA 2023",
-      link: "https://link.springer.com/chapter/10.1007/978-3-031-39059-3_23",
-      type: "Conference",
-      github: "https://github.com/Genereux-akotenou/uda-api",
-      steps: [
-        ["Published 2023/7/13", "None"]
-      ],
+      group: "Conference papers",
+      items: [
+        {
+          label: "DeLTA 2023",
+          authors: `V. R. Houndji, ${ME}`,
+          title: "UMLDesigner: An Automatic UML Diagram Design Tool",
+          venue: "Deep Learning Theory and Applications (DeLTA), Springer CCIS 1875, pp. 340-350, 2023",
+          links: [["DOI", "https://link.springer.com/chapter/10.1007/978-3-031-39059-3_23"], ["Code", "https://github.com/Genereux-akotenou/uda-api"]],
+        },
+        {
+          label: "JFPC 2023",
+          authors: `V. R. Houndji, ${ME}, A. M. Kousse, K. Bonou Selegbe`,
+          title: "GRAILSOLVER, à la dernière itération de l'obtention du graal de la programmation",
+          venue: "Journées Francophones de Programmation par Contraintes (JFPC), Strasbourg, 2023",
+          links: [["PDF", "https://pfia23.icube.unistra.fr/conferences/jfpc/Actes_CH_PFIA2023__3_.pdf"], ["Code", "https://github.com/orgs/grail-solver/repositories"]],
+        },
+      ]
     },
   ],
+
   projects: [
     {
-      title: "Application of Genomic Large Language Models (gLMs) for Gene Prediction and Translation Initiation Site identification",
-      year: 2025,
+      title: "MetaLM and MetaLM-Agent",
+      year: "2025 - 2026",
+      role: "Bioinformatics Lab, UM6P. First author",
+      github: "https://github.com/Bioinformatics-UM6P/MetaLM",
+      points: [
+        "Adapted Apertus-8B to metagenomics with LoRA and knowledge distillation from larger models, and built a 240-item benchmark to evaluate it.",
+        "Designed an agent that plans, writes and executes metagenomic pipelines, tested by reproducing published studies.",
+      ],
+      technologies: "LLM fine-tuning, LoRA, distillation, LLM agents, metagenomics",
+    },
+    {
+      title: "GeneLM: bacterial gene prediction with genomic language models",
+      year: "2025",
+      role: "Bioinformatics Lab, UM6P. First author",
       github: "https://github.com/Bioinformatics-UM6P/GeneLM",
-      description: "This project explores the use of Genomic Language Models (gLMs), inspired by Large Language Models (LLMs), to improve gene prediction and translation initiation site (TIS) identification in bacterial genomes. Using a transformer-based architecture (DNABERT), the model was fine-tuned on curated bacterial genome sequences to capture complex contextual dependencies within DNA. The two-stage framework first identifies coding sequences (CDS) and then refines the prediction by accurately locating TIS positions. Results demonstrate that our approach outperforms traditional tools like Prodigal, showcasing the potential of LLM-inspired models in genomic annotation tasks.",
-      technologies: "BERT, LLM",
+      points: [
+        "Two-stage DNABERT pipeline that finds coding regions, then refines translation initiation sites. Curated 5,745 complete genomes into about 29 million training sequences.",
+        "On 2,841 experimentally verified genes, matched 89.7% of start sites, against 68.1% for GeneMark-HMM and 37.3% for Prodigal. Trained on A100 GPUs on the Toubkal supercomputer.",
+      ],
+      technologies: "Genomic language models, DNABERT, HPC",
     },
     {
-      title: "A Deep Learning Framework for Comprehensive Classification of Plant Transcription Factors in plants protein",
-      year: 2024,
+      title: "MegaPlantTF: plant transcription factor classification",
+      year: "2024 - 2025",
+      role: "Bioinformatics Lab, UM6P. First author",
       github: "https://github.com/Bioinformatics-UM6P/MegaPlantTF",
-      description: "The goal is to replace the high computational approach of assigning gene function using similarity by leveraging machine learning techniques to classify Protein sequences in plant genomes into different gene families",
-      technologies: "Machine Learning"
+      points: [
+        "k-mer encoding, one neural classifier per family and a stacking ensemble over 58 families and 320,370 protein sequences. Released as open code and a public web server.",
+      ],
+      technologies: "Protein sequences, ensemble learning",
     },
-    {
-      title: "Bank Review Intelligence (Team)",
-      year: 2024,
-      github: "https://github.com/Genereux-akotenou/BankReviewIntelligence",
-      description: "BankReviewIntelligence is a data-as-a-product platform that provides in-depth analytics and decision-making support based on customer reviews of banks. In this project, we set up a pipeline to collect real-time data from Google Maps and build a data warehouse and dashboarding system for decision support. The first version of the project has been released based on scraped data from Morocco, Benin, Senegal, Kenya, Ghana, and Ivory Coast bank customer reviews.",
-      technologies: "AIRFLOW, SUPERSET, DATAWAREHOUSE, DATA ENGINEERING, NLP"
-    },
-    //{
-    //  title: "Advanced-Python",
-    //  year: 2023,
-    //  github: "https://github.com/Genereux-akotenou/Advanced-Python",
-    //  description: "Advanced Python Programming & Database Management",
-    //  technologies: "Profiling, OOP, Thread, Parallel Computing"
-    //},
-    //{
-    //  title: "Bayesian Regression",
-    //  year: 2023,
-    //  github: "https://github.com/Genereux-akotenou/Bayesian_regression",
-    //  description: "The primary objective of this project is to develop predictive models for stock market movements using two distinct regression approaches: Simple Regression and Bayesian Regression.",
-    //  technologies: "ML, Bayesian_regression"
-    //}
   ],
+
   projects_personal: [
     {
-      title: "RLs: Reinforcement Learning Algorithms in Gaming-Like Style",
-      year: 2024,
-      github: "https://github.com/Genereux-akotenou/RLs",
-      description: "This repository demonstrates the application of Reinforcement Learning (RL) algorithms in gaming-like scenarios, making learning RL intuitive, practical, and engaging. It includes various RL algorithms like Q-Learning and DQL, prebuilt gaming environments, and tools for training, testing, and visualization.",
-      technologies: "Reinforcement Learning, Python, Gaming Simulations, Machine Learning"
-    },
-    {
-      title: "TRANSFORMERS: Implementing Seq2Seq Architecture Papers",
+      title: "TRANSFORMERS: implementing sequence-to-sequence papers",
       year: 2024,
       github: "https://github.com/Genereux-akotenou/transformers",
-      description: "This repository focuses on implementing papers for Seq2Seq architecture tasks, including 'Attention Is All You Need' and 'Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention.' It also includes support for the Hugging Face library format, aiming to explore transformers on large-context inputs, such as entire genomes.",
-      technologies: "Transformers, Seq2Seq Architecture, Hugging Face, Machine Learning, Genomics"
+      description: "From-scratch implementations of 'Attention Is All You Need' and Infini-attention in the Hugging Face format, to explore long-context transformers on inputs as large as whole genomes.",
+      technologies: "Transformers, long context, Hugging Face"
+    },
+    {
+      title: "RLs: reinforcement learning algorithms in game environments",
+      year: 2024,
+      github: "https://github.com/Genereux-akotenou/RLs",
+      description: "Q-learning and deep Q-learning implemented with small game environments and tools for training, testing and visualization.",
+      technologies: "Reinforcement learning, Python"
     },
     {
       title: "Location Mention Recognition",
       year: 2024,
       github: "https://github.com/Genereux-akotenou/MSL-Location-Mention-Recognition",
-      description: "The objective is to do Location Mention Recognition from microblogging posts during emergencies using LLM and BERT.",
-      technologies: "Natural Language Processing, LLM, BERT"
+      description: "Recognizing location mentions in social media posts during emergencies with BERT and LLMs (Zindi challenge, 54th of 1,045).",
+      technologies: "NLP, BERT, LLM"
     },
     {
-      title: "Drug Discovery with ML",
-      year: 2024,
-      github: "https://github.com/Genereux-akotenou/Drug-Discovery-ML",
-      description: "A bioinformatics project using machine learning techniques to aid in drug discovery and data analysis.",
-      technologies: "Machine Learning, Bioinformatics, Drug Discovery"
+      title: "MLOps course",
+      year: "2023 - 2025",
+      github: "https://github.com/genereux-akotenou/MLOps",
+      description: "Free hands-on course on taking ML models to production: FastAPI, Docker, CI/CD, server deployment, data pipelines and MLflow.",
+      technologies: "MLOps, teaching material"
     },
-    {
-      title: "NASA Breath Diagnostics E-nose",
-      year: 2024,
-      github: "https://github.com/Genereux-akotenou/NASA-Breath-Diagnostics-E-nose",
-      description: "The objective of this challenge is to develop a classification model that can accurately diagnose patients with COVID-19 based on data captured using NASA's E-Nose device.",
-      technologies: "Classification Models, Bioinformatics, Sensor Data"
-    },
-    {
-      title: "Amazon Secret Runway Detection",
-      year: 2024,
-      github: "",
-      description: "GeoAI Amazon Basin Secret Runway Detection Challenge: Using geospatial AI techniques to detect hidden runways in the Amazon Basin.",
-      technologies: "GComputer Vision, Remote Sensing"
-    },
-    //{
-    //  title: "Topic-Model-Review",
-    //  year: 2024,
-    //  github: "",
-    //  description: "An exploratory project focusing on topic modeling and text analysis from various review datasets.",
-    //  technologies: "Text Analysis, Topic Modeling, Natural Language Processing"
-    //},
-    //{
-    //  title: "LangAI: Ewe Audio Translation",
-    //  year: 2024,
-    //  github: "https://github.com/Genereux-akotenou/LangAI-Ewe-Audio-Translation",
-    //  description: "TechCabal Ewè Audio Translation Challenge: A project focused on translating Ewè audio using advanced language models.",
-    //  technologies: "Audio Translation, Natural Language Processing"
-    //link},
-    
   ],
+
+  awards: [
+    ["2026", "Poster presentation", "MenaML Winter School, Saudi Arabia"],
+    ["2025", "Top 5 of 25 teams", "Moroccan National Data Science Competition (voice privacy)"],
+    ["2024", "54th of 1,045", "Microsoft Learn Location Mention Recognition Challenge, Zindi"],
+    ["2020", "Second prize", "MAIC Artificial Intelligence Competition (game AI), Benin"],
+  ],
+
   experiences: [
     {
       title: "Research Intern",
-      institution: "Bioinformatics Lab, College of Computing",
-      date: "February 2025 - July 2025(Now)",
-      description: "Working at the intersection of deep learning, large language models (LLMs), and genomic data to develop innovative approaches for sequence analysis and biological insight extraction."
+      institution: "Bioinformatics Lab, College of Computing, UM6P",
+      date: "Feb 2025 - Jul 2025",
+      description: "Genomic language models for bacterial gene prediction (GeneLM), which became my PhD project."
     },
     {
-      title: "Professional Internship",
-      institution: "CYBERSPECTOR",
-      date: "July 2022 - July 2023",
-      description: "Held a developer position, working with the internal team on several projects. Technologies used: VueJS, NodeJS."
+      title: "Research Assistant (remote)",
+      institution: "UCLouvain, Belgium",
+      date: "Jul 2022 - Dec 2022",
+      description: "Contributed in a team of three to VisualSearchTree, a Java tool that visualizes the search of a constraint programming solver in real time."
     },
     {
-      title: "Backend Developer",
-      institution: "Marketscc cryptocurrencies",
-      date: "September 2022 - December 2022",
-      description: "Contributed to the development of a payment and cryptocurrency exchange API for banking and mobile money. Technologies used: PHP, Laravel, Linux Server."
+      title: "Software Engineer",
+      institution: "Cyberspector · Marketscc · Malaika Game Studios",
+      date: "2021 - 2023",
+      description: "Web, backend (payment and exchange APIs) and mobile game development during and after my BSc. Vue.js, Node.js, PHP/Laravel, Unity."
     },
-    {
-      title: "Java Developer",
-      institution: "Université catholique de Louvain · ",
-      date: "July 2022 - December 2022",
-      description: "As Freelancer ina team of 3 members, we contributed to the development of VisualSearchTree, a desktop software for real-time visualization of the search process of a Constraint Programming solver. Technologies used: Github Action, IntelliJ, Java."
-    },
-    {
-      title: "Web Developer",
-      institution: "MAIC Organization",
-      date: "August 2021 - December 2022",
-      description: "Helped develop a platform promoting AI among youth through coding competitions. Involved in UI development and API integration. Technologies used: VueJs, ThreeJs, JavaScript, Axios, Git."
-    },
-    {
-      title: "Company Immersion Internship",
-      institution: "Malaika Game Studios",
-      date: "July 2021 - October 2021",
-      description: "Contributed to the development of CashMaster, a mobile game with Unity3D. Involved in game design and development, and developed a virtual currency payment platform. Technologies used: C#, PHP, HTML, CSS, JS."
-    }
   ],
-  volunteering: [
+
+  teaching: [
     {
-      title: "MLOps Trainer",
+      title: "Workshop Tutor",
+      institution: "AfricaBP Open Institute, North Africa Regional Workshop",
+      date: "2025, 2026",
+      description: "Representing the UM6P Bioinformatics Lab. <b>2026:</b> agentic systems for automating metagenomic pipelines. <b>2025:</b> applied sessions on AI models, genomic data and genomic language models."
+    },
+    {
+      title: "MLOps Trainer (volunteer)",
       institution: "Data Afrique Hub",
-      date: "Jun 2024 - Present · 4 mos",
-      description: "This summer, I served as a trainer at the academy, delivering courses on MLOps. I focused on teaching automation and management of the end-to-end machine learning lifecycle through code, scripts, and configuration files, covering everything from data ingestion and model training to deployment and monitoring."
+      date: "2023 - 2025",
+      description: "Created and taught a free hands-on course, in three yearly editions, on taking ML models to production. <a href='https://github.com/genereux-akotenou/MLOps' target='_blank'>[course material]</a>"
     },
     {
-      title: "Coordinator of student Club",
-      institution: "IFRI-UAC",
-      date: "Jan 2021 - Jan 2023 · 2 yrs 1 mo",
-      description: "As the Coordinator of the Student AI & IoT Club at IFRI, Abomey-Calavi University, I led and managed activities related to artificial intelligence and the Internet of Things. My responsibilities included organizing workshops and hands-on projects to foster learning and collaboration among students."
+      title: "Platform Developer (volunteer)",
+      institution: "MAIC AI competitions, MIFY, Benin",
+      date: "Sep 2021 - Nov 2023",
+      description: "Built the interface of a platform where teams of young people submit AI agents for strategy games: registration, submission and result tracking, with matches viewable in 2D and 3D."
     },
     {
-      title: "AI Hackathon Dev",
-      institution: "MIFY - Machine Intelligence For You",
-      date: "Sep 2021 - Nov 2023 · 2 yrs 3 mos",
-      description: "I contributed to developing the MAIC platform, which aimed to promote artificial intelligence among young individuals through the organization of AI development competitions. Participants were allowed to create teams and engage in coding hackathons, focusing on the design of decision-making AI systems for strategy video games. My specific responsibilities encompassed the development of the platform's user interface, where I utilized APIs to implement essential features including registration, AI submission, result tracking. Matches were made viewable in both 2D and 3D environments."
-    }
-  ]
+      title: "Coordinator",
+      institution: "Student AI and IoT Club, IFRI, Benin",
+      date: "2021 - 2023",
+      description: "Organized workshops and hands-on projects in AI and IoT for students."
+    },
+  ],
+
+  training: [
+    ["2026", "MENA Machine Learning Winter School (MenaML)", ""],
+    ["2025", "AI Agents Fundamentals, Hugging Face", ""],
+    ["2024", "Fundamentals of Accelerated Computing with CUDA Python, NVIDIA", "https://learn.nvidia.com/certificates?id=ks-lkvzFSTevAvqCspufpw"],
+    ["2024", "AWS Academy Cloud Foundations", "https://www.credly.com/badges/e711c257-7ec8-49c1-9ac0-b680c75c8b3d/linked_in_profile"],
+    ["2023 - 2024", "Machine Learning Specialization, DeepLearning.AI", "https://www.coursera.org/account/accomplishments/records/ETKKZBF8F89Q"],
+  ],
 }
 ---
 
 <style>
   @media (min-width: 992px) {
-    .col-md-3 {
-        width: 25%;
-    }
-  }
-  @media (min-width: 992px) {
-    .col-md-1, .col-md-10, .col-md-11, .col-md-12, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9 {
-        float: left;
-    }
+    .col-md-3 { width: 25%; }
+    .col-md-1, .col-md-10, .col-md-11, .col-md-12, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9 { float: left; }
   }
   @media (min-width: 768px) {
-    .col-sm-4 {
-        width: 33.33333333%;
-    }
+    .col-sm-4 { width: 33.33333333%; }
+    .col-sm-3 { width: 25%; }
+    .col-sm-9 { width: calc(100% - 25%); }
+    .col-sm-8 { width: 66.66666667%; }
+    .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9 { float: left; }
   }
-  @media (min-width: 768px) {
-    .col-sm-3 {
-        width: 25%;
-    }
+  .col-xs-1, .col-xs-10, .col-xs-11, .col-xs-12, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9 { float: left; }
+  .col-md-3, .col-md-9, .col-sm-3, .col-sm-8, .col-sm-9, .col-xs-12 {
+    position: relative;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
   }
-  @media (min-width: 768px) {
-    .col-sm-9[data-astro-cid-j7pv25f6] {
-        width: calc(100% - 25%);
-    }
-  }
-  @media (min-width: 768px) {
-      .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9 {
-          float: left;
-      }
-  }
-  .col-xs-1, .col-xs-10, .col-xs-11, .col-xs-12, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9 {
-      float: left;
-  }
-  .col-lg-1, .col-lg-10, .col-lg-11, .col-lg-12, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-md-1, .col-md-10, .col-md-11, .col-md-12, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-xs-1, .col-xs-10, .col-xs-11, .col-xs-12, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9 {
-      position: relative;
-      min-height: 1px;
-      padding-right: 15px;
-      padding-left: 15px;
-  }
-  .h4, h4 {
-      font-size: 18px;
-  }
-  .h4, .h5, .h6, h4, h5, h6 {
-      margin-top: 10px;
-      margin-bottom: 10px;
-  }
+  .h4, h4 { font-size: 18px; }
   .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-      font-family: inherit;
-      font-weight: 500;
-      line-height: 1.1;
-      color: inherit;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.1;
+    color: inherit;
   }
-  .prose h1, h2, h3, h4, h5, h6 {
-      --tw-text-opacity: 1 !important;
-      color: rgb(39 39 42 / 1 !important) !important;
-  }
-  @media (min-width: 768px) {
-      .col-sm-8 {
-          width: 66.66666667%;
-      }
-  }
-  .row {
-      margin-right: -15px;
-      margin-left: -15px;
-  }
+  .row { margin-right: -15px; margin-left: -15px; }
   .separator {
     font-weight: 300;
     font-size: 2rem;
@@ -497,23 +301,21 @@ const CVInfo = {
     padding-bottom: 6px;
     margin-bottom: 11px;
   }
+  .subgroup {
+    list-style-type: disclosure-closed;
+    margin-left: 1.1em;
+    color: #8118a3;
+    font-weight: 600;
+    margin-top: 0.5em;
+    margin-bottom: 0.6em;
+  }
   mark {
     padding: 2px 4px;
     font-size: 90%;
     color: #fff;
     background-color: #333;
     border-radius: 3px;
-    -webkit-box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
     box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
-  }
-  mark_1 {
-    padding: 2px 4px;
-    font-size: 90%;
-    color: #fff;
-    background-color: #999090 !important; /*#333;*/
-    border-radius: 3px;
-    -webkit-box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
-    box-shadow: none !important;
   }
   .profile-img {
     width: 200px;
@@ -522,60 +324,73 @@ const CVInfo = {
     margin-bottom: 20px;
     display: block;
     border-radius: 100px;
-    background-size: cover;
+    background-size: 120%;
     background-position: center;
-    background-repeat: repeat, no-repeat;
-    -moz-box-shadow: inset 0 0 20px #636161;
-    -webkit-box-shadow: inset 0 0 20px #636161;
+    background-position-x: -1.1em;
+    background-repeat: no-repeat;
     box-shadow: inset 0 0 20px #636161;
   }
-  .list{
-    list-style-type: circle;
-    margin-left: 2em;
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3em 0.45em;
+    font-size: 0.9em;
   }
-  .me{
+  .profile-links a, .lnk { color: #477dca; }
+  .profile-links a { text-decoration: none !important; }
+  .profile-links a:hover { text-decoration: underline !important; }
+  .profile-links .dot { color: #aaa; }
+  .about :global(a), .news :global(a), .pub :global(a), .content :global(a) { color: #477dca; }
+  .list { list-style-type: circle; margin-left: 2em; }
+  .me {
     align-items: center;
     display: flex;
+    flex-direction: column;
     margin: 0 3em;
     text-align: center;
+    min-width: 200px;
   }
-  .layout {
-    /*margin-top: 3rem;*/
-    display: flex;
-    flex-direction: row;
+  .ribbon {
+    position: absolute;
+    right: 0;
+    top: -1em;
+    rotate: 45deg;
+    background: #027bb5;
+    padding: .2em 0.4em;
+    color: #fff;
+    border-radius: 5px;
   }
-  .education-table {
-    margin: 20px 0;
-    border-collapse: collapse;
-    width: 100%;
-  }
-  .education-table table {
-    width: 100%;
-    border: 1px solid #ddd;
-  }
-  .education-table th, .education-table td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-  }
-  .education-table th {
-    /* background-color: #f4f4f4; */
-    font-weight: bold;
-  }
-  .education-table tr:nth-child(even) {
-    /* background-color: #f9f9f9; */
-  }
-  .education-table tr:hover {
-    background-color: #f1f1f1;
-  }
-  .h4_style {
-    font-size: 1.4em;
-    font-weight: bold;
-    margin-top: 0;
-    margin-bottom: 0;
-  }
+  .layout { display: flex; flex-direction: row; }
+  .h4_style { font-size: 1.4em; font-weight: bold; margin-top: 0; margin-bottom: 0; }
+  .h4_small { font-size: 1.05em; font-weight: bold; margin-top: 0.15em; margin-bottom: 0; }
+
+  /* news */
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: flex; gap: 1em; padding: 0.35em 0; border-bottom: 1px dotted #e3e3e3; }
+  .news .date { flex: 0 0 6.5em; font-weight: bold; color: #555; font-variant-numeric: tabular-nums; }
+
+  /* education */
+  .education-table { margin: 20px 0; width: 100%; }
+  .education-table table { width: 100%; border: 1px solid #ddd; border-collapse: collapse; }
+  .education-table th, .education-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .education-table th { font-weight: bold; }
+  .education-table tr:hover { background-color: #f1f1f1; }
+  .edu-detail { display: block; font-size: 0.85em; color: #777; margin-top: 0.2em; }
+
+  /* publications */
+  .pub p { margin: 0; }
+  .pub-title { font-weight: bold; }
+  .pub-venue { font-style: italic; }
+  .pub-links a { margin-right: 0.3em; }
+  .pub-media { position: relative; display: block; margin-top: 0.6em; max-width: 220px; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; }
+  .pub-media video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #f4f4f4; }
+  .pub-media span { position: absolute; right: 6px; bottom: 6px; font-size: 0.7em; color: #fff; background: rgba(0,0,0,0.55); padding: 1px 6px; border-radius: 3px; }
+  .tldr { font-size: 0.88em; color: #666; margin-top: 0.3em !important; }
+
+  /* project cards */
   .project {
-    background-color: #ffffff; /*#*/
+    background-color: #ffffff;
     border-radius: 8px;
     margin-bottom: 20px;
     padding: 20px;
@@ -583,401 +398,186 @@ const CVInfo = {
     flex-direction: column;
     border: 1px solid #dddddd;
   }
-  .project-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-  }
-  .project-title {
-    font-size: 1.5em;
-    font-weight: bold;
-    color: #333;
-  }
-  .project-year {
-    font-size: 1em;
-    color: #666;
-  }
-  .project-description {
-    margin: 10px 0;
-    color: #444;
-  }
-  .project-technologies {
-    font-style: italic;
-    color: #777;
-  }
-  .project-link a {
-    color: #007bff;
-    text-decoration: none;
-    font-weight: bold;
-  }
-  .project-link a:hover {
-    text-decoration: underline;
-  }
-  .edu_style{
-    position: relative;
-    width: 48px;
-    height: 48px;
-    box-sizing: border-box;
-    background-clip: content-box;
-    border: 4px solid transparent;
-    border-radius: 100%;
-    margin-right: 2px;
-  }
-  .certificates-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-    justify-items: center;
-    padding: 10px;
-  }
-  .certificate-card {
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    overflow: hidden;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-    width: 100%;
-    max-width: 280px;
-    text-align: center;
-  }
-  .certificate-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  }
-  .certificate-image img {
-    width: 100%;
-    height: 100px;
-    object-fit: contain;
-    padding: 15px;
-    background-color: #fff;
-  }
-  .certificate-info {
-    padding: 10px 15px;
-  }
-  .certificate-degree {
-    font-size: 1.2em;
-    font-weight: bold;
-    color: #333;
-    margin: 5px 0;
-  }
-  .certificate-institution {
-    font-size: 0.95em;
-    color: #555;
-    margin: 5px 0;
-  }
-  .certificate-duration {
-    font-size: 0.85em;
-    color: #777;
-  }
-  .certificate-skills {
-    list-style: none;
-    padding: 0;
-    margin: 10px 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 5px;
-  }
-  .skill {
-    background-color: #e0e0e0;
-    padding: 3px 8px;
-    border-radius: 15px;
-    font-size: 0.8em;
-  }
-  .share-link {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 8px 12px;
-    font-size: 0.9em;
-    background-color: #0073b1;
-    color: white;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: background-color 0.3s;
-  }
-  .share-link:hover {
-    background-color: #005f8f;
-  }
-  .empty_link{
-    color: gray !important;
-  }
-  .profile-img{
-    background-size: 120%;
-    background-position-x: -1.1em;
-  }
+  .project-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: 6px; }
+  .project-title { font-size: 1.3em; font-weight: bold; color: #333; }
+  .project-role { color: #666; font-size: 0.92em; margin-bottom: 8px; }
+  .project-year { font-size: 1em; color: #666; white-space: nowrap; }
+  .project-description { margin: 6px 0 10px; color: #444; }
+  .project-description li { list-style: circle; margin-left: 1.3em; margin-bottom: 0.25em; }
+  .project-technologies { font-style: italic; color: #777; }
+  .project-link a { color: #007bff; text-decoration: none; font-weight: bold; }
+  .project-link a:hover { text-decoration: underline; }
+  .empty_link { color: gray !important; pointer-events: none; }
+  .personal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 20px; }
+  .personal-grid .project { background-color: #f6fbff; }
+  .personal-grid .project-title { font-size: 1.1em; }
+
+  /* dark mode: keep the light cards readable */
+  :global(.dark) .project, :global(.dark) .personal-grid .project { background-color: transparent; border-color: #333; }
+  :global(.dark) .project-title { color: #eee; }
+  :global(.dark) .project-description, :global(.dark) .tldr, :global(.dark) .edu-detail { color: #bbb; }
+  :global(.dark) .education-table tr:hover { background-color: #1a1a22; }
+  :global(.dark) .news .date { color: #bbb; }
 </style>
 
-<BaseLayout title='Home'>
-	<TitleBanner title="Généreux Akotenou" />
+<BaseLayout title='Home' description='Généreux Akotenou, PhD student in genomic language models at UM6P.'>
+  <TitleBanner title="Généreux Akotenou" subtitle="PhD student in Genomic Language Models · College of Computing, UM6P" />
 
-  <!-- section1 -->
+  <!-- About -->
   <h3 class="separator">About Me</h3>
   <div class="row clearfix flex md:flex-row flex-col" style="position: relative;">
     <div class="me">
       <span class="profile-img" style="background-image: url(/img/genereux-4.jpg)"></span>
-      <div style="position: absolute; right: 0; top: -1em; rotate: 45deg; background: #027bb5; padding: .2em 0.4em; color: #fff; border-radius: 5px;">
-        I Love OpenSource
+      <div class="ribbon">I Love OpenSource</div>
+      <div class="profile-links">
+        <a href={`mailto:${CVInfo.email}`}>Email</a><span class="dot">·</span>
+        <a href={CVInfo.scholar} target="_blank">Scholar</a><span class="dot">·</span>
+        <a href={CVInfo.github} target="_blank">GitHub</a><span class="dot">·</span>
+        <a href={CVInfo.linkedin} target="_blank">LinkedIn</a>
       </div>
     </div>
-    <div class="col-xs-12 col-sm-8 col-md-9 col-print-12">
-      <p>
-        {CVInfo.about}
-      </p>
-      <p style="margin-top: 0.3em;">More specifically, my research interests are: </p>
+    <div class="col-xs-12 col-sm-8 col-md-9 col-print-12 about" style="text-align: justify;">
+      {CVInfo.about.map(par => <p style="margin-bottom: 0.7em;" set:html={par} />)}
+      <p style="margin-top: 0.3em;">My research focuses on:</p>
       <ul>
-          {CVInfo.interests.map(interest => <li class='list'><mark class="mark_1">{interest[0]}</mark>, {interest[1]}</li>)}
+        {CVInfo.interests.map(interest => <li class='list'><mark>{interest[0]}</mark>, {interest[1]}</li>)}
       </ul>
-      <!--<ul>
-        <li>use <mark>symbolic knowledge</mark> (e.g. Regular Expressions) to help NLP models reach better performance and have better interpretability on NLP tasks.</li>
-        <li><mark>information extraction</mark>, such as entity typing and named entity recognition.</li>
-        <li><mark>information retrieval</mark>, familiar with related techniques.</li>
-        <li>investigate the <mark>ontological knowledge</mark> in large pretrained language models.</li>
-      </ul>-->
-      <font size="3" style="position: relative; top: 0.6em; font-weight: bold;">
-        I'm currently <marks>VERY INTERESTED</marks> at <mark>Large Language Models</mark> and keeps exploring and trying related techniques.
-        I'm <mark>open to the job market this Autumn</mark>, feel free to contact me through my email: <a style="color: #477dca;" href={`mailto:${CVInfo.email}`}>{CVInfo.email}</a>
-      </font>
+      <p style="margin-top: 0.9em; text-align: left;">
+        I am happy to discuss collaborations on genomic language models and AI for biology:
+        <a href={`mailto:${CVInfo.email}`}>{CVInfo.email}</a>
+      </p>
     </div>
   </div>
 
-  <!-- section2 -->
-  <h3 class="separator">Education</h3>
-  <div class="education-table">
-    <table>
-      <thead>
-        <tr>
-          <th>Degree</th>
-          <th>Institution</th>
-          <th>Duration</th>
-        </tr>
-      </thead>
-      <tbody>
-        {CVInfo.education.map(edu => (
-          <tr key={edu.degree + edu.institution}>
-            <td><span class="flex"><!--<img class='edu_style' src={`${edu.image}`} />--><strong>{edu.degree}</strong></span></td>
-            <td>{edu.institution}</td>
-            <td>{edu.duration}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <!-- News -->
+  <h3 class="separator">News</h3>
+  <ul class="news">
+    {CVInfo.news.map(([date, text]) => (
+      <li><span class="date">{date}</span><span set:html={text} /></li>
+    ))}
+  </ul>
 
-  <!-- section3 -->
+  <!-- Publications -->
   <h3 class="separator">Publications</h3>
-  {CVInfo.publications.map(pub => (
-    <div class="row clearfix layout layout-left border-no">
-      <div class="col-xs-12 col-sm-3 col-md-3 col-print-12 details">
-        <h4 class="h4_style">{pub.venue}</h4>
-        {pub.steps && pub.steps.length > 0 && (
-          <ul style="padding-left: 1.2em; margin-top: 0.5em;font-size: .8em;font-weight: 100; list-style: circle;">
-            {pub.steps.map((step, index) => (
-              step.length > 0 && (
-                <li key={index} style="margin-bottom: 0.3em;">
-                  {step[1] === "None" && <strong>{step[0]}</strong>}
-                  {step[1] === "CONFETI" && (
-                    <>
-                      <strong>{step[0]}</strong> —
-                      <span style="position: relative; display: inline-block;">
-                        <a id={`confetti-trigger-${index}`} style="color: #007bff; font-weight: bold; cursor: pointer;">Congrats!</a>
-                        <canvas 
-                          id={`confetti-canvas-${index}`} 
-                          width="200" height="140" 
-                          style="position: absolute; top: -116px; left: 50px; pointer-events: none;">
-                        </canvas>
-                      </span>
-                      <script type="module">
-                        setTimeout(() => {
-                        const canvas = document.getElementById("confetti-canvas-2");
-                        if (!canvas || !window.confetti) return;
-                        const myConfetti = window.confetti.create(canvas, {
-                          resize: true,
-                          useWorker: true
-                        });
-
-                        const run = () => {
-                          const duration = 150;
-                          const end = Date.now() + duration;
-
-                          (function frame() {
-                            myConfetti({
-                              particleCount: 5,
-                              angle: 50,
-                              spread: 55,
-                              ticks: 250,
-                              origin: { x: 0, y: 1 }
-                            });
-
-                            if (Date.now() < end) {
-                              requestAnimationFrame(frame);
-                            }
-                          })();
-                        };
-
-                        run();
-                        setInterval(run, 3000);
-                      }, 500);
-                      </script>
-                    </>
-                  )}
-                </li>
-              )
-            ))}
-          </ul>
-        )}
-      </div>
-      <div class="col-xs-12 col-sm-9 col-md-9 col-print-12 content">
-        <p style="text-align:justify;">
-          <a href={pub.link} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[{pub.type}]</a>
-          {pub.pdf && (
-            <a href={pub.pdf} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[PDF]</a>
-          )}
-          {pub.github && (
-            <a href={pub.github} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[Github]</a>
-          )}&nbsp;
-          <span set:html={pub.title} />
-        </p>
-      </div>
-    </div>
-  ))}
-  <!--<h3 class="separator">Publications</h3>
-  {CVInfo.publications.map(pub => (
-    <div class="row clearfix layout layout-left border-no">
-      <div class="col-xs-12 col-sm-3 col-md-3 col-print-12 details">
-        <h4 class="h4_style">{pub.venue}</h4>
-      </div>
-      <div class="col-xs-12 col-sm-9 col-md-9 col-print-12 content">
-        <p style="text-align:justify;">
-          <a href={pub.link} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[{pub.type}]</a>
-          <a href={pub.github} target="_blank" style="color: #477dca; position: relative; top: -0.1em;">[Github]</a>&nbsp;
-          <span set:html={pub.title}/> 
-        </p>
-      </div>
-    </div>
-  ))}-->
-
-  <!-- section4 -->
-  <h3 class="separator">Prizes</h3>
-  <div class="certificates-grid">
-    {CVInfo.prizes.map(certificate => (
-      <div class="certificate-card" style={{ background: certificate.share_link ? 'none' : '#d5f0ff' }}>
-        <div class="certificate-image">
-          <img src={certificate.image} alt={certificate.degree} />
-        </div>
-        <div class="certificate-info">
-          <h4 class="certificate-degree">{certificate.degree}</h4>
-          <p class="certificate-institution">{certificate.institution}</p>
-          <p class="certificate-duration">{certificate.duration}</p>
-          <!--{certificate.skills.length > 0 && (
-            <ul class="certificate-skills">
-              {certificate.skills.map(skill => (
-                <li class="skill">{skill}</li>
-              ))}
-            </ul>
-          )}-->
-          {certificate.share_link && (
-            <a href={certificate.share_link} class="share-link" target="_blank">View Credential</a>
-          )}
-        </div>
-      </div>
-    ))}
-  </div>
-  <h3 class="separator">Certifications</h3>
-  <div class="certificates-grid">
-    {CVInfo.certificates.map(certificate => (
-      <div class="certificate-card" style={{ background: certificate.share_link ? 'none' : '#d5f0ff' }}>
-        <div class="certificate-image">
-          <img src={certificate.image} alt={certificate.degree} />
-        </div>
-        <div class="certificate-info">
-          <h4 class="certificate-degree">{certificate.degree}</h4>
-          <p class="certificate-institution">{certificate.institution}</p>
-          <p class="certificate-duration">{certificate.duration}</p>
-          <!--{certificate.skills.length > 0 && (
-            <ul class="certificate-skills">
-              {certificate.skills.map(skill => (
-                <li class="skill">{skill}</li>
-              ))}
-            </ul>
-          )}-->
-          {certificate.share_link && (
-            <a href={certificate.share_link} class="share-link" target="_blank">View Credential</a>
-          )}
-        </div>
+  <div>
+    {CVInfo.publications.map(group => (
+      <div>
+        <ul><li class="subgroup">{group.group}</li></ul>
+        {group.items.map(pub => (
+          <div class="row clearfix layout border-no pub" style="margin-bottom: 1.1em;">
+            <div class="col-xs-12 col-sm-3 col-md-3 col-print-12 details">
+              <h4 class="h4_small">{pub.label}</h4>
+              {pub.media && (
+                <a class="pub-media" href={pub.media[1]} target="_blank" title="Watch the full demo">
+                  <video src={`${pub.media[0]}.mp4`} poster={`${pub.media[0]}.jpg`} autoplay muted loop playsinline preload="metadata"></video>
+                  <span>demo</span>
+                </a>
+              )}
+            </div>
+            <div class="col-xs-12 col-sm-9 col-md-9 col-print-12 content">
+              <p class="pub-title">{pub.title}</p>
+              <p set:html={pub.authors} />
+              <p><span class="pub-venue">{pub.venue}</span>{" "}
+                <span class="pub-links">
+                  {pub.links.map(([name, url]) => <a href={url} target="_blank">[{name}]</a>)}
+                </span>
+              </p>
+              {pub.tldr && <p class="tldr">{pub.tldr}</p>}
+            </div>
+          </div>
+        ))}
       </div>
     ))}
   </div>
 
-  <!-- section4 -->
-  <h3 class="separator">Recent Projects</h3>
+  <!-- Ongoing research -->
+  <h3 class="separator">Ongoing Research</h3>
+  <div class="project">
+    <div class="project-header">
+      <div class="project-title">Doctoral research</div>
+      <div class="project-year">2025 - present</div>
+    </div>
+    <div class="project-role"><i>{CVInfo.ongoing.title}</i></div>
+    <ul class="project-description" style="text-align: justify;">
+      {CVInfo.ongoing.items.map(([head, text]) => <li><b>{head}.</b>{" "}{text}</li>)}
+    </ul>
+  </div>
+
+  <!-- Projects -->
+  <h3 class="separator">Research Projects</h3>
   <div class="container">
-    <ul><li style="list-style-type: disclosure-closed; position: relative; top: -1.3em; left: 1.1em; color: #8118a3;">Academic</li></ul>
     {CVInfo.projects.map(project => (
       <div class="project">
         <div class="project-header">
           <div class="project-title">{project.title}</div>
           <div class="project-year">{project.year}</div>
         </div>
-        <div class="project-description" style="text-align:justify;">
-          {project.description}
-        </div>
+        <div class="project-role">{project.role}</div>
+        <ul class="project-description" style="text-align: justify;">
+          {project.points.map(p => <li>{p}</li>)}
+        </ul>
         <div class="flex justify-between md:flex-row flex-col">
-          <div class="project-technologies">
-            Technologies: {project.technologies}
-          </div>
+          <div class="project-technologies">{project.technologies}</div>
           <div class="project-link">
-            <a href={project.github ? project.github : '#'} class={project.github ? '' : 'empty_link'} target="_blank">
-              View on GitHub
-            </a>
+            {project.github
+              ? <a href={project.github} target="_blank">View on GitHub</a>
+              : <span class="empty_link">Code coming soon</span>}
           </div>
         </div>
       </div>
     ))}
-    <ul><li style="list-style-type: disclosure-closed; position: relative; top: -1.3em; left: 1.1em; color: #8118a3; margin-top: 2.5em;">Personal</li></ul>
-    {CVInfo.projects_personal.map(project => (
-      <div class="project" style="background-color: #f6fbff;">
-        <div class="project-header">
-          <div class="project-title">{project.title}</div>
-          <div class="project-year">{project.year}</div>
-        </div>
-        <div class="project-description" style="text-align:justify;">
-          {project.description}
-        </div>
-        <div class="flex justify-between md:flex-row flex-col">
-          <div class="project-technologies">
-            Technologies: {project.technologies}
+
+    <ul><li class="subgroup" style="margin-top: 1.5em;">Open-source side projects</li></ul>
+    <div class="personal-grid">
+      {CVInfo.projects_personal.map(project => (
+        <div class="project">
+          <div class="project-header">
+            <div class="project-title">{project.title}</div>
+            <div class="project-year">{project.year}</div>
           </div>
-          <div class="project-link">
-            <a href={project.github ? project.github : '#'} class={project.github ? '' : 'empty_link'} target="_blank">
-              View on GitHub
-            </a>
+          <div class="project-description">{project.description}</div>
+          <div class="flex justify-between md:flex-row flex-col" style="margin-top: auto;">
+            <div class="project-technologies">{project.technologies}</div>
+            <div class="project-link"><a href={project.github} target="_blank">GitHub</a></div>
           </div>
         </div>
-      </div>
-    ))}
-    <p style="text-align: right;"><a target="_blank"href="https://github.com/Genereux-akotenou">[ View more projects on github ... ]</a></p>
+      ))}
+    </div>
+    <p style="text-align: right;"><a class="lnk" target="_blank" href="https://github.com/Genereux-akotenou">[ More on GitHub ... ]</a></p>
   </div>
 
-  <!-- section5 -->
-  <h3 class="separator">Experience</h3>
-  {CVInfo.experiences.map(exp => (
-    <div class="row clearfix border-no flex md:flex-row flex-col" key={exp.title}>
-      <div class="col-xs-12 col-sm-3 col-md-3 col-print-12 details">
-        <h4 class="h4_style">{exp.title}</h4>
-        <p><b>{exp.institution}</b></p>
-        <p>{exp.date}</p>
-      </div>
-      <div class="col-xs-12 col-sm-9 col-md-9 col-print-12 content" style="text-align:justify;">
-        <p set:html={exp.description}/>
-      </div>
-    </div>
-  ))}
+  <!-- Awards -->
+  <h3 class="separator">Awards and Presentations</h3>
+  <ul class="news">
+    {CVInfo.awards.map(([year, what, where]) => (
+      <li><span class="date">{year}</span><span><b>{what}</b>, {where}</span></li>
+    ))}
+  </ul>
 
-  <!-- section5 -->
-  <h3 class="separator">Volunteering / Teaching</h3>
-  {CVInfo.volunteering.map(exp => (
-    <div class="row clearfix border-no flex md:flex-row flex-col" key={exp.title}>
+  <!-- Education -->
+  <h3 class="separator">Education</h3>
+  <div class="education-table">
+    <table>
+      <thead>
+        <tr><th>Degree</th><th>Institution</th><th>Years</th></tr>
+      </thead>
+      <tbody>
+        {CVInfo.education.map(edu => (
+          <tr>
+            <td><strong>{edu.degree}</strong><span class="edu-detail">{edu.detail}</span></td>
+            <td>{edu.institution}</td>
+            <td style="white-space: nowrap;">{edu.duration}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Experience -->
+  <h3 class="separator">Experience</h3>
+  <div>
+  {CVInfo.experiences.map(exp => (
+    <div class="row clearfix border-no flex md:flex-row flex-col" style="margin-bottom: 1.3em;">
       <div class="col-xs-12 col-sm-3 col-md-3 col-print-12 details">
         <h4 class="h4_style">{exp.title}</h4>
         <p><b>{exp.institution}</b></p>
@@ -988,10 +588,37 @@ const CVInfo = {
       </div>
     </div>
   ))}
+  </div>
+
+  <!-- Teaching -->
+  <h3 class="separator">Teaching and Service</h3>
+  <div>
+  {CVInfo.teaching.map(exp => (
+    <div class="row clearfix border-no flex md:flex-row flex-col" style="margin-bottom: 1.3em;">
+      <div class="col-xs-12 col-sm-3 col-md-3 col-print-12 details">
+        <h4 class="h4_style">{exp.title}</h4>
+        <p><b>{exp.institution}</b></p>
+        <p>{exp.date}</p>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 col-print-12 content" style="text-align:justify;">
+        <p set:html={exp.description}/>
+      </div>
+    </div>
+  ))}
+  </div>
+
+  <!-- Schools and training -->
+  <h3 class="separator">Schools and Training</h3>
+  <ul class="news">
+    {CVInfo.training.map(([year, what, url]) => (
+      <li><span class="date">{year}</span>
+        <span>{what}{url && <>{" "}<a class="lnk" href={url} target="_blank">[credential]</a></>}</span>
+      </li>
+    ))}
+  </ul>
 
 </BaseLayout>
 
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script>
   import { animate } from 'motion'
   const showAnimations = localStorage.getItem('animations') === 'true'

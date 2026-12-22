@@ -3,15 +3,16 @@ import Title from './Title.astro'
 import Shape from './icons/Shape.astro'
 type Props = {
 	title: string
+	subtitle?: string
 }
 
-const { title } = Astro.props
+const { title, subtitle = 'MSc in Data Science at Mohamed VI Polytechnic University' } = Astro.props
 ---
 
 <div class='flex justify-start items-center gap-2 title'>
 	<Shape />
 	<div style="display: flex; flex-direction: column;">
 		<Title>{title}</Title>
-		<h3 style="font-size: 0.75em;">MSc in Data Science at Mohamed VI Polytechnic University</h3>
+		<h3 style="font-size: 0.75em;" set:html={subtitle} />
 	</div>
 </div>
